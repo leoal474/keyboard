@@ -1,0 +1,118 @@
+-- =================================================================
+--              LEOAL474 PREMIUM CONTROL PANEL
+-- =================================================================
+
+local player = game.Players.LocalPlayer
+
+-- ANA EKRAN VE ÇERÇEVE AYARLARI
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+ScreenGui.Name = "Leoal474KeyboardMenu"
+
+-- Menü Aç/Kapa Butonu (Ekranın Sol Köşesinde Durur)
+local ToggleBtn = Instance.new("TextButton", ScreenGui)
+ToggleBtn.Size = UDim2.new(0, 110, 0, 35)
+ToggleBtn.Position = UDim2.new(0.02, 0, 0.05, 0)
+ToggleBtn.Text = "MENU AÇ/KAPA"
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleBtn.Font = Enum.Font.SourceSansBold
+ToggleBtn.TextSize = 14
+ToggleBtn.Visible = false
+
+-- Büyük Mod Menü Çerçevesi
+local MainFrame = Instance.new("Frame", ScreenGui)
+MainFrame.Size = UDim2.new(0, 350, 0, 420) -- Büyük ve ferah tasarım
+MainFrame.Position = UDim2.new(0.35, 0, 0.2, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+MainFrame.BorderSizePixel = 2
+MainFrame.BorderColor3 = Color3.fromRGB(0, 150, 255)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+-- Menü Başlığı (Senin İisminle)
+local Title = Instance.new("TextLabel", MainFrame)
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+Title.Text = "👑 LEOAL474 PREMIUM MENU 👑"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 16
+
+-- Kapatma Butonu (X)
+local CloseBtn = Instance.new("TextButton", MainFrame)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(0.9, 0, 0, 5)
+CloseBtn.Text = "X"
+CloseBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.Font = Enum.Font.SourceSansBold
+
+-- Kaydırılabilir Buton Alanı
+local Scroll = Instance.new("ScrollingFrame", MainFrame)
+Scroll.Size = UDim2.new(0.95, 0, 0.85, 0)
+Scroll.Position = UDim2.new(0.025, 0, 0.1, 5)
+Scroll.BackgroundTransparency = 1
+Scroll.CanvasSize = UDim2.new(0, 0, 0, 500)
+Scroll.ScrollBarThickness = 6
+
+-- Açma/Kapatma Mekanizması
+CloseBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = false
+    ToggleBtn.Visible = true
+end)
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = true
+    ToggleBtn.Visible = false
+end)
+
+-- Buton Oluşturucu Yardımcı Fonksiyon
+local buttonCount = 0
+local function createMenuButton(text, color, callback)
+    local btn = Instance.new("TextButton", Scroll)
+    btn.Size = UDim2.new(0.9, 0, 0, 35)
+    btn.Position = UDim2.new(0.05, 0, 0, (buttonCount * 42) + 10)
+    btn.Text = text
+    btn.BackgroundColor3 = color
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Font = Enum.Font.SourceSansBold
+    btn.TextSize = 14
+    btn.MouseButton1Click:Connect(callback)
+    buttonCount = buttonCount + 1
+    return btn
+end
+
+-- =================================================================
+--                 HIZ AYARLARI (SPEED SELECTIONS)
+-- =================================================================
+
+local function setSpeed(value)
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        char.Humanoid.WalkSpeed = value
+    end
+end
+
+createMenuButton("⚡ SPEED: 50 (Normal Üstü)", Color3.fromRGB(40, 120, 200), function() setSpeed(50) end)
+createMenuButton("⚡ SPEED: 150 (Hızlı)", Color3.fromRGB(40, 140, 220), function() setSpeed(150) end)
+createMenuButton("⚡ SPEED: 200 (Çok Hızlı)", Color3.fromRGB(40, 160, 240), function() setSpeed(200) end)
+createMenuButton("⚡ SPEED: 300 (Işık Hızı)", Color3.fromRGB(0, 180, 255), function() setSpeed(300) end)
+
+-- =================================================================
+--               IŞINLANMA AYARLARI (TELEPORTS)
+-- =================================================================
+
+local function teleportTo(cframe)
+    local char = player.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        char.HumanoidRootPart.CFrame = cframe
+    end
+end
+
+createMenuButton("📍 TELEPORT: MAIN AREA", Color3.fromRGB(120, 50, 150), function()
+    teleportTo(CFrame.new(0, 4, 0))
+end)
+
+createMenuButton("📍 TELEPORT: WORLD 2 (Oyun İçi Konum)", Color3.fromRGB(140, 50, 170), function()
+    teleportTo(CFrame.new(1219.97, 623.59, 3779.98))
+end)
